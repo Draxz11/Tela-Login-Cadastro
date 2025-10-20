@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tela de Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h1>Login</h1>
+    <form id="loginForm">
+      <div class="input-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="Digite seu e-mail" required>
+      </div>
+      <div class="input-group">
+        <label for="password">Senha</label>
+        <input type="password" id="password" placeholder="Digite sua senha" required>
+      </div>
+      <button type="submit">Entrar</button>
+      <p class="signup">Não tem conta? <a href="Tela de Cadastro.html">Cadastre-se</a></p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const senha = document.getElementById("password").value;
+      const usuarioSalvo = JSON.parse(localStorage.getItem("usuario"));
+
+      if (!usuarioSalvo) {
+        alert("Nenhum usuário cadastrado!");
+        return;
+      }
+
+      if (email === usuarioSalvo.email && senha === usuarioSalvo.senha) {
+        alert(`Bem-vindo, ${usuarioSalvo.nome}!`);
+        // Aqui você pode redirecionar para a página principal do sistema
+        window.location.href = "index.html";
+      } else {
+        alert("E-mail ou senha incorretos!");
+      }
+    });
+  </script>
+</body>
+</html>

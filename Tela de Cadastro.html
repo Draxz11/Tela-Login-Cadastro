@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tela de Cadastro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h1>Criar Conta</h1>
+    <form id="cadastroForm">
+      <div class="input-group">
+        <label for="nome">Nome Completo</label>
+        <input type="text" id="nome" placeholder="Digite seu nome" required>
+      </div>
+      <div class="input-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="Digite seu e-mail" required>
+      </div>
+      <div class="input-group">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" placeholder="Crie uma senha" required>
+      </div>
+      <div class="input-group">
+        <label for="confirma">Confirmar Senha</label>
+        <input type="password" id="confirma" placeholder="Repita a senha" required>
+      </div>
+      <button type="submit">Cadastrar</button>
+      <p class="signup">Já tem conta? <a href="Tela de Login.html">Fazer login</a></p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("cadastroForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const nome = document.getElementById("nome").value;
+      const email = document.getElementById("email").value;
+      const senha = document.getElementById("senha").value;
+      const confirma = document.getElementById("confirma").value;
+
+      if (senha !== confirma) {
+        alert("As senhas não coincidem!");
+        return;
+      }
+
+      const usuario = { nome, email, senha };
+      localStorage.setItem("usuario", JSON.stringify(usuario));
+      alert("Cadastro realizado com sucesso!");
+      window.location.href = "Tela de Login.html";
+    });
+  </script>
+</body>
+</html>
